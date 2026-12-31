@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 1.2.2
+
+### Fixed
+
+- Updated the default annotated PBMC Multiome dataset to Zenodo v1.1.0 (10.5281/zenodo.25803154), correcting inherited naive and memory B-cell annotations for 423 of 9,631 cells. Original annotations are retained in cell_type_original. Count matrices and cell pairing remain unchanged.
+- Updated dataset download URLs and associated checksums.
+
+### Added
+
+- Preserved access to the original manuscript dataset (10.5281/zenodo.19581816) through the pbmc_multiome_10k_v1_0_0 registry entry for reproducibility.
+
 ### Changed (documentation only)
 
 - *In-silico chromatin perturbation*: the chance rate of motif matches is measured with a
