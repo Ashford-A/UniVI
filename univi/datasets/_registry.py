@@ -360,8 +360,9 @@ def load(
 def pbmc_multiome_10k(**kwargs: Any) -> Dict[str, Any]:
     """Paired RNA + ATAC 10x Multiome PBMCs (9,631 cells, ``obs['cell_type']``).
 
-    Used for Figs. 4 and 8–10 and Supplemental Figs. S2 and S8–S11 of the
-    Genome Research article. Returns ``{"rna": AnnData, "atac": AnnData}`` with
+    Version 1.1.0 corrects naive and memory B-cell labels and retains
+    the previous labels in ``obs['cell_type_original']``. For the original
+    manuscript files use ``load("pbmc_multiome_10k_v1_0_0")``. Returns ``{"rna": AnnData, "atac": AnnData}`` with
     raw counts in ``.X`` and ``.layers["counts"]``.
     """
     return load("pbmc_multiome_10k", **kwargs)

@@ -3,7 +3,7 @@
   "datasets": {
     "pbmc_multiome_10k": {
       "title": "10x Multiome PBMC 10k (RNA + ATAC), annotated",
-      "description": "Paired scRNA-seq and scATAC-seq of human PBMCs (10x Genomics Multiome), 9,631 post-QC cells. Raw counts in .X; cell-type annotations in obs['cell_type'] from Seurat label transfer against the Hao et al. (2021) PBMC reference.",
+      "description": "Paired scRNA-seq and scATAC-seq of human PBMCs (10x Genomics Multiome), 9,631 post-QC cells. Version 1.1.0 corrects naive and memory B-cell labels in obs['cell_type'] and preserves the inherited labels in obs['cell_type_original']. Raw counts and cell pairing are unchanged.",
       "paired": [
         "rna",
         "atac"
@@ -13,26 +13,20 @@
       ],
       "n_cells": 9631,
       "license": "CC BY 4.0",
-      "doi": "10.5281/zenodo.19581816",
-      "record_url": "https://zenodo.org/records/19581816",
-      "used_in": [
-        "Fig. 4",
-        "Figs. 8-10",
-        "Supp. Fig. S2",
-        "Supp. Figs. S8-S11",
-        "Supp. Notebook S1"
-      ],
+      "doi": "10.5281/zenodo.25803154",
+      "record_url": "https://zenodo.org/records/25803154",
+      "used_in": [],
       "files": {
         "rna": {
           "filename": "10x-Multiome-Pbmc10k-RNA.h5ad",
-          "url": "https://zenodo.org/records/19581816/files/10x-Multiome-Pbmc10k-RNA.h5ad?download=1",
-          "hash": "md5:e48f7b4d8d2755df943ceb470003737a",
+          "url": "https://zenodo.org/records/25803154/files/10x-Multiome-Pbmc10k-RNA.h5ad?download=1",
+          "hash": "md5:ef0ad9946afbb6772c1022519558e85d",
           "size_mb": 50.7
         },
         "atac": {
           "filename": "10x-Multiome-Pbmc10k-ATAC.h5ad",
-          "url": "https://zenodo.org/records/19581816/files/10x-Multiome-Pbmc10k-ATAC.h5ad?download=1",
-          "hash": "md5:387ac0687e32967f29fd3a31bb402bf3",
+          "url": "https://zenodo.org/records/25803154/files/10x-Multiome-Pbmc10k-ATAC.h5ad?download=1",
+          "hash": "md5:7a0b43f1dd2adf7c8c74539d81fd1f14",
           "size_mb": 153.9
         }
       }
@@ -259,6 +253,42 @@
           "url": "https://zenodo.org/records/22885463/files/scnmt_gastrulation_gpc.h5ad?download=1",
           "hash": "md5:917383957f35a5032466e6877c57104d",
           "size_mb": 102.8
+        }
+      }
+    },
+    "pbmc_multiome_10k_v1_0_0": {
+      "title": "10x Multiome PBMC 10k (RNA + ATAC), annotated (original v1.0.0)",
+      "description": "Paired scRNA-seq and scATAC-seq of human PBMCs (10x Genomics Multiome), 9,631 post-QC cells. Original manuscript files with inherited labels in obs['cell_type'].",
+      "paired": [
+        "rna",
+        "atac"
+      ],
+      "labels": [
+        "cell_type"
+      ],
+      "n_cells": 9631,
+      "license": "CC BY 4.0",
+      "doi": "10.5281/zenodo.19581816",
+      "record_url": "https://zenodo.org/records/19581816",
+      "used_in": [
+        "Fig. 4",
+        "Figs. 8-10",
+        "Supp. Fig. S2",
+        "Supp. Figs. S8-S11",
+        "Supp. Notebook S1"
+      ],
+      "files": {
+        "rna": {
+          "filename": "10x-Multiome-Pbmc10k-RNA.h5ad",
+          "url": "https://zenodo.org/records/19581816/files/10x-Multiome-Pbmc10k-RNA.h5ad?download=1",
+          "hash": "md5:e48f7b4d8d2755df943ceb470003737a",
+          "size_mb": 50.7
+        },
+        "atac": {
+          "filename": "10x-Multiome-Pbmc10k-ATAC.h5ad",
+          "url": "https://zenodo.org/records/19581816/files/10x-Multiome-Pbmc10k-ATAC.h5ad?download=1",
+          "hash": "md5:387ac0687e32967f29fd3a31bb402bf3",
+          "size_mb": 153.9
         }
       }
     }

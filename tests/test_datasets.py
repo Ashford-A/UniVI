@@ -47,7 +47,18 @@ def test_builtin_registry_lists_hosted_multiome():
     assert "pbmc_multiome_10k" in table.index
     assert bool(table.loc["pbmc_multiome_10k", "available"])
     info = uds.dataset_info("pbmc_multiome_10k")
-    assert info["doi"] == "10.5281/zenodo.19581816"
+    assert info["doi"] == "10.5281/zenodo.25803154"
+    assert info["record_url"] == "https://zenodo.org/records/25803154"
+    original = uds.dataset_info("pbmc_multiome_10k_v1_0_0")
+    assert original["doi"] == "10.5281/zenodo.19581816"
+    for key, digest in {
+        "rna": "ef0ad9946afbb6772c1022519558e85d",
+        "atac": "7a0b43f1dd2adf7c8c74539d81fd1f14",
+    }.items():
+        spec = info["files"][key]
+        assert spec["filename"] == original["files"][key]["filename"]
+        assert spec["url"] == f"{info['record_url']}/files/{spec['filename']}?download=1"
+        assert spec["hash"] == "md5:" + digest
     assert set(info["files"]) == {"rna", "atac"}
 
 
