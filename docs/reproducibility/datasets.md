@@ -18,7 +18,8 @@ Please cite the studies that generated the data as well as UniVI (full reference
 | Dataset | Assay | Keys | Cells | Download | Paper | Zenodo |
 | --- | --- | --- | --- | --- | --- | --- |
 | [`hao_citeseq_pbmc`](#hao_citeseq_pbmc) | CITE-seq, human PBMCs | `rna`, `adt` | 161,764 | 799 MB | Figs. 2–3; S1 | [22883697](https://doi.org/10.5281/zenodo.22883697) |
-| [`pbmc_multiome_10k`](#pbmc_multiome_10k) | 10x Multiome, human PBMCs | `rna`, `atac` | 9,631 | 205 MB | Figs. 4, 8–10; S2, S8–S11; Supp. Notebook S1 | [19581816](https://doi.org/10.5281/zenodo.19581816) |
+| [`pbmc_multiome_10k`](#pbmc_multiome_10k) | 10x Multiome, human PBMCs | `rna`, `atac` | 9,631 | 205 MB | Corrected labels | [25803154](https://doi.org/10.5281/zenodo.25803154) |
+| `pbmc_multiome_10k_v1_0_0` | Original Multiome files | `rna`, `atac` | 9,631 | 205 MB | Figs. 4, 8–10; S2, S8–S11; Supp. Notebook S1 | [19581816](https://doi.org/10.5281/zenodo.19581816) |
 | [`pbmc_multiome_bridge`](#pbmc_multiome_bridge) | 10x Multiome reference + scRNA-seq + scATAC-seq, human PBMCs | `rna`, `atac`, `ding_rna`, `satpathy_atac` | 12,012 paired; 30,495 RNA; 47,148 ATAC | 699 MB | Fig. 5; S5 | [22883390](https://doi.org/10.5281/zenodo.22883390) |
 | [`teaseq_pbmc`](#teaseq_pbmc) | TEA-seq, human PBMCs | `rna`, `adt`, `atac` | 29,894 | 420 MB | Fig. 6; S6 | [22883520](https://doi.org/10.5281/zenodo.22883520) |
 | [`aml_mosaic`](#aml_mosaic) | CITE-seq + scRNA-seq + DAb-seq, human AML | `cite_rna`, `cite_adt`, `vangalen_rna`, `dabseq_adt` | 43,179 paired; 37,627 RNA; 40,239 protein | 300 MB | Fig. 7; S7 | [22883601](https://doi.org/10.5281/zenodo.22883601) |
@@ -75,9 +76,9 @@ export_dataset(
 
 ## `pbmc_multiome_10k`
 
-Paired RNA and chromatin accessibility (10x Multiome) for 9,631 human PBMCs after QC, annotated in `obs["cell_type"]` by Seurat label transfer against the Hao et al. (2021) PBMC reference. Used for Figs. 4 and 8–10, Supplemental Figs. S2 and S8–S11, and Supplemental Notebook S1, and by the [quickstart](../tutorials/quickstart.ipynb), [query mapping](../tutorials/query_mapping.ipynb), [supervised heads](../tutorials/supervised_heads.ipynb), and [generation](../tutorials/generation.ipynb) tutorials.
+Paired RNA and chromatin accessibility (10x Multiome) for 9,631 human PBMCs after QC. Version 1.1.0 corrects naive and memory B-cell labels for 423 cells in `obs["cell_type"]`. The inherited labels are retained in `obs["cell_type_original"]`. Counts and cell pairing are unchanged. The default loader is used by the [quickstart](../tutorials/quickstart.ipynb), [query mapping](../tutorials/query_mapping.ipynb), [supervised heads](../tutorials/supervised_heads.ipynb), and [generation](../tutorials/generation.ipynb) tutorials.
 
-**Record:** [Zenodo 10.5281/zenodo.19581816](https://doi.org/10.5281/zenodo.19581816) (CC BY 4.0) · **Original data:** 10x Genomics, "PBMC from a Healthy Donor – Granulocytes Removed Through Cell Sorting (10k)", Cell Ranger ARC 1.0.0 · **Notebook:** [Paired 10x Multiome](api/fig4_multiome.ipynb)
+**Record:** [Zenodo 10.5281/zenodo.25803154](https://doi.org/10.5281/zenodo.25803154) (CC BY 4.0) · **Original data:** 10x Genomics, "PBMC from a Healthy Donor – Granulocytes Removed Through Cell Sorting (10k)", Cell Ranger ARC 1.0.0 · **Notebook:** [Paired 10x Multiome](api/fig4_multiome.ipynb)
 
 ```python
 data = uds.pbmc_multiome_10k()           # same as uds.load("pbmc_multiome_10k")
@@ -86,12 +87,12 @@ rna, atac = data["rna"], data["atac"]
 
 | Key | File | Cells | Features | `.X` | `.obs` |
 | --- | --- | --- | --- | --- | --- |
-| `rna` | [10x-Multiome-Pbmc10k-RNA.h5ad](https://zenodo.org/records/19581816/files/10x-Multiome-Pbmc10k-RNA.h5ad?download=1) (50.7 MB) | 9,631 | 29,095 genes | Raw counts | `cell_type` (19 types); Seurat QC and clustering columns (`nCount_RNA`, `nFeature_RNA`, `percent.mt`, `nCount_ATAC`, `nFeature_ATAC`, `seurat_clusters`, …) |
-| `atac` | [10x-Multiome-Pbmc10k-ATAC.h5ad](https://zenodo.org/records/19581816/files/10x-Multiome-Pbmc10k-ATAC.h5ad?download=1) (153.9 MB) | 9,631 | 107,194 peaks (`.var` has `chrom`, `chromStart`, `chromEnd`) | Raw peak counts | Same columns as `rna` |
+| `rna` | [10x-Multiome-Pbmc10k-RNA.h5ad](https://zenodo.org/records/25803154/files/10x-Multiome-Pbmc10k-RNA.h5ad?download=1) (50.7 MB) | 9,631 | 29,095 genes | Raw counts | `cell_type` (19 types); Seurat QC and clustering columns (`nCount_RNA`, `nFeature_RNA`, `percent.mt`, `nCount_ATAC`, `nFeature_ATAC`, `seurat_clusters`, …) |
+| `atac` | [10x-Multiome-Pbmc10k-ATAC.h5ad](https://zenodo.org/records/25803154/files/10x-Multiome-Pbmc10k-ATAC.h5ad?download=1) (153.9 MB) | 9,631 | 107,194 peaks (`.var` has `chrom`, `chromStart`, `chromEnd`) | Raw peak counts | Same columns as `rna` |
 
-**Split.** None is stored. The Fig. 4 analysis stratifies by `cell_type`, capping each type at 800 training and 100 validation cells (80/10 otherwise) and sending the rest to test: `split_by_label(rna.obs["cell_type"], train_fraction=0.8, val_fraction=0.1, train_cap=800, val_cap=100, seed=0)` gives 5,777 / 717 / 3,137 cells. The quickstart uses an uncapped stratified 80/10/10 split.
+**Split.** None is stored. With the original v1.0.0 labels, the Fig. 4 analysis stratifies by `cell_type`, capping each type at 800 training and 100 validation cells (80/10 otherwise) and sending the rest to test: `split_by_label(rna.obs["cell_type"], train_fraction=0.8, val_fraction=0.1, train_cap=800, val_cap=100, seed=0)` gives 5,777 / 717 / 3,137 cells. The quickstart uses an uncapped stratified 80/10/10 split.
 
-These two files were published before `export_dataset` existed and are the same files the archived Fig. 4 notebook reads; the Zenodo record describes their provenance.
+**Reproducing the paper.** Use `uds.load("pbmc_multiome_10k_v1_0_0")` for the [original files](https://doi.org/10.5281/zenodo.19581816) and the split described above. Label-stratified splits can change with the corrected annotations. Check the default in your installation with `uds.dataset_info("pbmc_multiome_10k")["doi"]`. Older releases may still default to the original files.
 
 ## `pbmc_multiome_bridge`
 

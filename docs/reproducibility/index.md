@@ -11,17 +11,17 @@ Every figure in the article was produced by a notebook in [`notebooks/GR_manuscr
 | 1 | Model and evaluation overview | — | — |
 | 2 | Paired CITE-seq integration | `Figure__2__CITE_paired` (also covered by the Figure 3 notebook) | [`hao_citeseq_pbmc`](datasets.md#hao_citeseq_pbmc) |
 | 3, S1 | Cross-modal marker reconstruction, subtype structure | `Figure__3__CITE_paired_biological_latent` | [`hao_citeseq_pbmc`](datasets.md#hao_citeseq_pbmc) |
-| 4, S2 | Paired Multiome integration, 3D latent views | `Figure__4__Multiome_paired` | [`pbmc_multiome_10k`](datasets.md#pbmc_multiome_10k) |
+| 4, S2 | Paired Multiome integration, 3D latent views | `Figure__4__Multiome_paired` | [`pbmc_multiome_10k_v1_0_0`](datasets.md#pbmc_multiome_10k) |
 | 5, S5 | Bridging unpaired RNA and ATAC cohorts; supervised refinement | `Figure__5__Multiome_bridge_mapping_and_fine-tuning` | [`pbmc_multiome_bridge`](datasets.md#pbmc_multiome_bridge) |
 | 6, S6 | Trimodal TEA-seq, held-out well | `Figure__6__TEA-seq_tri-modal` | [`teaseq_pbmc`](datasets.md#teaseq_pbmc) |
 | 7, S7 | AML mosaic integration, mutation heads | `Figure__7__AML_bridge_mapping_and_fine-tuning` | [`aml_mosaic`](datasets.md#aml_mosaic) |
-| 8 | Benchmark against 14 methods | `Figure__8__benchmarking_against_pytorch_tools`, `..._against_R_tools`, `..._merging_and_plotting_runs` | `pbmc_multiome_10k` |
-| 9 | Paired-overlap ablation, computational scaling | `Figure__9__paired_data_ablation_and_computational_scaling_performance` (+ `_compile_plots_from_results_df`) | `pbmc_multiome_10k` |
-| 10 | Cell-population ablation, modality gating | `Figure_10__cell_population_ablation_MoE` (+ `_compile_plots_from_results_df`) | `pbmc_multiome_10k` |
+| 8 | Benchmark against 14 methods | `Figure__8__benchmarking_against_pytorch_tools`, `..._against_R_tools`, `..._merging_and_plotting_runs` | `pbmc_multiome_10k_v1_0_0` |
+| 9 | Paired-overlap ablation, computational scaling | `Figure__9__paired_data_ablation_and_computational_scaling_performance` (+ `_compile_plots_from_results_df`) | `pbmc_multiome_10k_v1_0_0` |
+| 10 | Cell-population ablation, modality gating | `Figure_10__cell_population_ablation_MoE` (+ `_compile_plots_from_results_df`) | `pbmc_multiome_10k_v1_0_0` |
 | S3 | SHARE-seq mouse skin | `Supple_____mouse_skin_SHARE-seq_integration` | [`shareseq_mouse_skin`](datasets.md#shareseq_mouse_skin) |
 | S4 | scNMT-seq mouse gastrulation (RNA, CpG, GpC) | `Supple_____scNMT-seq_mouse_gastrulation_data` | [`scnmt_gastrulation`](datasets.md#scnmt_gastrulation) |
-| S8–S11 | Hyperparameter, latent-size, dropout sensitivity; scaling | `Supple_____grid-sweep` (+ `_compile_plots_from_results_df`) | `pbmc_multiome_10k` |
-| Supp. Notebook S1 | Raw-count decoding and in-silico peak perturbation | `Supple_____Supplemental_Notebook_S1` | `pbmc_multiome_10k` |
+| S8–S11 | Hyperparameter, latent-size, dropout sensitivity; scaling | `Supple_____grid-sweep` (+ `_compile_plots_from_results_df`) | `pbmc_multiome_10k_v1_0_0` |
+| Supp. Notebook S1 | Raw-count decoding and in-silico peak perturbation | `Supple_____Supplemental_Notebook_S1` | `pbmc_multiome_10k_v1_0_0` |
 
 Notebook file names begin with `UniVI_manuscript_GR-`. Figures 8–10 and S8–S11 have `_compile_plots_from_results_df` companions that redraw the panels from saved results tables. The Supplemental Code archive published with the article is a snapshot of this repository at release v0.4.7.
 
@@ -36,7 +36,7 @@ Notebook file names begin with `UniVI_manuscript_GR-`. Figures 8–10 and S8–S
 
    or `pip install univi==0.4.7` in a fresh environment.
 
-2. **Get the data.** The first cells of each archived notebook name the files it reads, and the [datasets page](datasets.md) lists the original data behind every analysis. The Fig. 4 notebook reads the same two files that `uds.pbmc_multiome_10k()` downloads. The other hosted datasets were exported partway through their archived notebooks (each dataset's section shows where), so they are the starting point for the [public-API notebooks](api/index.md) rather than drop-in inputs for the archived ones.
+2. **Get the data.** The first cells of each archived notebook name the files it reads, and the [datasets page](datasets.md) lists the original data behind every analysis. The Fig. 4 notebook reads the same two files that `uds.load("pbmc_multiome_10k_v1_0_0")` downloads. The other hosted datasets were exported partway through their archived notebooks (each dataset's section shows where), so they are the starting point for the [public-API notebooks](api/index.md) rather than drop-in inputs for the archived ones.
 
 3. **Point the notebook at your files.** The first cells of each notebook set paths (for example `DATA_ROOT`, `RNA_PATH`); edit them for your machine.
 
